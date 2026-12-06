@@ -75,19 +75,22 @@ class Recipe {
 
     factory Recipe.fromJson(Map<String, dynamic> json) => Recipe(
         id: json["id"],
-        name: json["name"],
-        ingredients: List<String>.from(json["ingredients"].map((x) => x)),
+        name: json["name"] as String? ?? '',
+        ingredients: List<String>.from(
+          ((json["ingredients"] as List?) ?? const [])
+            .map((x) => x as String),
+        ),
         instructions: List<String>.from(json["instructions"].map((x) => x)),
         prepTimeMinutes: json["prepTimeMinutes"],
         cookTimeMinutes: json["cookTimeMinutes"],
         servings: json["servings"],
         difficulty: difficultyValues.map[json["difficulty"]]!,
-        cuisine: json["cuisine"],
+        cuisine: json["cuisine"] as String? ?? '',
         caloriesPerServing: json["caloriesPerServing"],
         tags: List<String>.from(json["tags"].map((x) => x)),
         userId: json["userId"],
         image: json["image"],
-        rating: json["rating"]?.toDouble(),
+        rating: (json["rating"] as num?)?.toDouble(),
         reviewCount: json["reviewCount"],
         mealType: List<String>.from(json["mealType"].map((x) => x)),
     );
