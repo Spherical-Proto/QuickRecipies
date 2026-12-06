@@ -73,7 +73,7 @@ class _HomePageState extends State<HomePage> {
             subtitle: Text('${recipe.cuisine} cuisine', style: TextStyle(fontSize: 16)),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
-              print('Insert "${recipe.name}" here');
+              print('Insert "${recipe.name}" recipe here');
             },
           );
         },
