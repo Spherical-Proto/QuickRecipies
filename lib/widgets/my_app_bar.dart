@@ -28,6 +28,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget{
             }
           },
           icon: const Icon(Icons.arrow_back),
+          style: IconButton.styleFrom(foregroundColor: Colors.white),
         )
       : null,
     );
