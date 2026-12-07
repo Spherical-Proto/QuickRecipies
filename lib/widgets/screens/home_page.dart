@@ -1,76 +1,44 @@
+import 'package:adt_recipe_project/providers/recipes_provider.dart';
 import 'package:adt_recipe_project/services/remote_service.dart';
 import 'package:adt_recipe_project/widgets/my_app_bar.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:adt_recipe_project/models/recipes.dart';
 import 'package:adt_recipe_project/widgets/nav_bar.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  List<Recipe> recipes = [];
-  bool isLoading = true;
-  String? errorMessage;
-  @override
-  void initState() {
-    super.initState();
-
-    getData();
-  }
-
-  Future<void> getData() async {
-    setState(() {
-      isLoading = true;
-      errorMessage = null;
-    });
-
-    try {
-      final result = await RemoteService().getRecipies();
-
-      if (!mounted) return;
-      setState(() {
-        recipes = result;
-        isLoading = false;
-      });
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      setState(() {
-        errorMessage = e.message;
-        isLoading = false;
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final recipeState = ref.watch(recipesProvider);
     Widget content;
 
-    if (isLoading) {
+    if (recipeState.isLoading) {
       content = const Center(child: CircularProgressIndicator(),);
-    } else if (errorMessage != null) {
+    } else if (recipeState.errorMessage != null) {
       content = Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(errorMessage!),
-            TextButton(onPressed: getData, child: const Text('Retry')),
+            Text(recipeState.errorMessage!),
+            TextButton(
+              onPressed: () { 
+                ref.read(recipesProvider.notifier).loadRecipes();
+              }, 
+              child: const Text('Retry')
+            ),
           ],
         ),
       );
-    } else if (recipes.isEmpty) {
+    } else if (recipeState.recipes.isEmpty) {
       content = const Center(child: Text('No Recipes Found'));
     } else {
+      final recipes = recipeState.recipes;
       final featuredRecipe = recipes[2];
+      final popularRecipes = recipes.take(5).toList();
       final totalMinutes = featuredRecipe.prepTimeMinutes + featuredRecipe.cookTimeMinutes;
-      int itemCount = recipes.length;
-      if (itemCount > 5) {
-        itemCount = 5;
-      }
       content = Column(
         children: [
           // Featured Card
@@ -103,9 +71,9 @@ class _HomePageState extends State<HomePage> {
           Expanded(
             child: ListView.builder(
               padding: EdgeInsets.all(16.0),
-              itemCount: itemCount,
+              itemCount: popularRecipes.length,
               itemBuilder: (context, index) {
-                final recipe = recipes[index]; // Recipe Data. check models/recipies.dart for other recipe attributes.
+                final recipe = popularRecipes[index]; // Recipe Data. check models/recipies.dart for other recipe attributes.
                 return Card(
                   child: ListTile (
                     leading: Image.network(recipe.image),
