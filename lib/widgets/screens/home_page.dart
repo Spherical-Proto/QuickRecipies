@@ -67,6 +67,10 @@ class _HomePageState extends State<HomePage> {
     } else {
       final featuredRecipe = recipes[2];
       final totalMinutes = featuredRecipe.prepTimeMinutes + featuredRecipe.cookTimeMinutes;
+      int itemCount = recipes.length;
+      if (itemCount > 5) {
+        itemCount = 5;
+      }
       content = Column(
         children: [
           // Featured Card
@@ -99,7 +103,7 @@ class _HomePageState extends State<HomePage> {
           Expanded(
             child: ListView.builder(
               padding: EdgeInsets.all(16.0),
-              itemCount: 5,
+              itemCount: itemCount,
               itemBuilder: (context, index) {
                 final recipe = recipes[index]; // Recipe Data. check models/recipies.dart for other recipe attributes.
                 return Card(

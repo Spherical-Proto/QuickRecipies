@@ -11,7 +11,11 @@ class ApiException implements Exception {
 
 class RemoteService {
   Future<List<Recipe>> getRecipies() async {
-    final uri = Uri.parse('https://dummyjson.com/recipes');
+    final uri = Uri.https(
+      'dummyjson.com',
+      '/recipes',
+      {'limit': '10'},
+    );
     try {
       final response = await http
           .get(uri)
