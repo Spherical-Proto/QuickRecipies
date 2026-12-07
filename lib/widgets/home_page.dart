@@ -63,36 +63,40 @@ class _HomePageState extends State<HomePage> {
     } else if (recipes.isEmpty) {
       content = const Center(child: Text('No Recipes Found'));
     } else {
-
       final featuredRecipe = recipes[2];
       final totalMinutes = featuredRecipe.prepTimeMinutes + featuredRecipe.cookTimeMinutes;
       content = Column(
         children: [
           // Featured Card
           Card(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Image.network(
-                  featuredRecipe.image,
-                  width: double.infinity,
-                  height: 173,
-                  fit: BoxFit.cover
-                ),
-                Text(featuredRecipe.name, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-                Row(
-                  children: [
-                    Icon(Icons.timer),
-                    Text('${totalMinutes.toString()} min - ${featuredRecipe.cuisine}'),
-                  ],
-                ),
-              ],
+            child: InkWell(
+              onTap: () {
+                print(featuredRecipe.name);
+              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Image.network(
+                    featuredRecipe.image,
+                    width: double.infinity,
+                    height: 173,
+                    fit: BoxFit.cover
+                  ),
+                  Text(featuredRecipe.name, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  Row(
+                    children: [
+                      Icon(Icons.timer),
+                      Text('${totalMinutes.toString()} min - ${featuredRecipe.cuisine}'),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
           // Popular Recipies Here.
           Expanded(
             child: ListView.builder(
-              padding: EdgeInsets.all(30.0),
+              padding: EdgeInsets.all(16.0),
               itemCount: 5,
               itemBuilder: (context, index) {
                 final recipe = recipes[index]; // Recipe Data. check models/recipies.dart for other recipe attributes.
@@ -116,8 +120,8 @@ class _HomePageState extends State<HomePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('QuickRecipe'),
-        backgroundColor: Colors.orange,
+        title: Text('QuickRecipe', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),),
+        backgroundColor: Colors.deepOrange,
         centerTitle: false,
       ),
       body: content,

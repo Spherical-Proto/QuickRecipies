@@ -1,9 +1,9 @@
 import 'package:adt_recipe_project/widgets/home_page.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:adt_recipe_project/widgets/nav_bar.dart';
 
 void main() {
-  runApp(const QuickRecipeApp());
+  runApp(const ProviderScope(child: QuickRecipeApp()));
 }
 
 class QuickRecipeApp extends StatelessWidget {
@@ -15,7 +15,7 @@ class QuickRecipeApp extends StatelessWidget {
       title: 'QuickRecipe',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.orange,
+          seedColor: Colors.deepOrange,
           brightness: Brightness.light,
         ),
       ),
