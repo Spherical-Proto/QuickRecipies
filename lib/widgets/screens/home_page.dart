@@ -1,4 +1,5 @@
 import 'package:adt_recipe_project/providers/recipes_provider.dart';
+import 'package:adt_recipe_project/widgets/loading_screen.dart';
 import 'package:adt_recipe_project/widgets/my_app_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,7 +15,7 @@ class HomePage extends ConsumerWidget {
     Widget content;
 
     if (recipeState.isLoading) {
-      content = const Center(child: CircularProgressIndicator(),);
+      content = const LoadingScreen();
     } else if (recipeState.errorMessage != null) {
       content = Center(
         child: Column(
@@ -91,7 +92,7 @@ class HomePage extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: MyAppBar(title: 'QuickRecipes'),
+      appBar: MyAppBar(),
       body: content,
       bottomNavigationBar: NavBar(selectedIndex: 0,),
     );

@@ -7,19 +7,36 @@ class NavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NavigationBar(
-      selectedIndex: selectedIndex,
-      destinations: [
-        NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-        NavigationDestination(icon: Icon(Icons.favorite), label: 'Favorites'),
-      ],
-      onDestinationSelected: (int index) {
-        if (index == 0) {
-          context.go('/'); 
-        } else if (index == 1) {
-          context.go('/favorites');
-        }
-      },
+    return NavigationBarTheme(
+      data: NavigationBarThemeData(
+        iconTheme: WidgetStateProperty.resolveWith<IconThemeData?>((states) {
+          if (states.contains(WidgetState.selected)) {
+            return const IconThemeData(color: Color(0xFFAA3C15));
+          }
+          return const IconThemeData(color: Color(0xFF857267));
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((states) {
+          if (states.contains(WidgetState.selected)) {
+            return const TextStyle(color: Color(0xFFAA3C15), fontWeight: FontWeight.w500);
+          }
+          return const TextStyle(color: Color(0xFF857267), fontWeight: FontWeight.w500);
+        }),
+      ), 
+      child: NavigationBar(
+        selectedIndex: selectedIndex,
+        indicatorColor: const Color(0xFFFFE3D5),
+        destinations: [
+          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.favorite_border), label: 'Favorites'),
+        ],
+        onDestinationSelected: (int index) {
+          if (index == 0) {
+            context.go('/'); 
+          } else if (index == 1) {
+            context.go('/favorites');
+          }
+        },
+      ),
     );
   }
 }

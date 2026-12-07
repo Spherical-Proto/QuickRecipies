@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget{
   const MyAppBar({
-    required this.title,
+    this.title = 'QuickRecipes',
     this.showBackButton = false,
     super.key
   });
@@ -15,8 +15,9 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget{
   @override 
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(title, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),),
-      backgroundColor: Colors.deepOrange, 
+      title: Text(title, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 24,),),
+      backgroundColor: Color(0xFFFF6F3C), 
+      foregroundColor: Colors.white,
       centerTitle: false,
       leading: showBackButton
       ? IconButton(
@@ -28,7 +29,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget{
             }
           },
           icon: const Icon(Icons.arrow_back),
-          style: IconButton.styleFrom(foregroundColor: Colors.white),
         )
       : null,
     );

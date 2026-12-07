@@ -47,7 +47,7 @@ class QuickRecipeApp extends StatelessWidget {
       title: 'QuickRecipe',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.deepOrange,
+          seedColor: Colors.white,
           brightness: Brightness.light,
         ),
       ),
