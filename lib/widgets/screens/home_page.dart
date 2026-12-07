@@ -122,7 +122,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: MyAppBar(title: 'QuickRecipes'),
       body: content,
-      bottomNavigationBar: NavBar(),
+      bottomNavigationBar: NavBar(selectedIndex: 0,),
     );
   }
 }
