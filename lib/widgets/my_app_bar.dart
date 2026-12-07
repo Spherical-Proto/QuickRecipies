@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget{
@@ -19,7 +20,13 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget{
       centerTitle: false,
       leading: showBackButton
       ? IconButton(
-          onPressed: () => Navigator.of(context).maybePop(),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/');
+            }
+          },
           icon: const Icon(Icons.arrow_back),
         )
       : null,

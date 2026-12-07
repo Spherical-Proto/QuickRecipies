@@ -1,5 +1,6 @@
 import 'package:adt_recipe_project/services/remote_service.dart';
 import 'package:adt_recipe_project/widgets/my_app_bar.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:adt_recipe_project/models/recipes.dart';
 import 'package:adt_recipe_project/widgets/nav_bar.dart';
@@ -108,7 +109,7 @@ class _HomePageState extends State<HomePage> {
                     subtitle: Text('${recipe.cuisine} cuisine', style: TextStyle(fontSize: 12)),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
-                      print('Insert "${recipe.name}" recipe here');
+                      context.go('/recipe/${recipe.id}?from=home');
                     },
                   ),
                 );
