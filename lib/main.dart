@@ -56,4 +56,3 @@ class QuickRecipeApp extends StatelessWidget {
   }
 }
 
-
