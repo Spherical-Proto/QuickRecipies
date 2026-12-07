@@ -1,4 +1,5 @@
 import 'package:adt_recipe_project/services/remote_service.dart';
+import 'package:adt_recipe_project/widgets/my_app_bar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:adt_recipe_project/models/recipes.dart';
 import 'package:adt_recipe_project/widgets/nav_bar.dart';
@@ -119,11 +120,7 @@ class _HomePageState extends State<HomePage> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('QuickRecipe', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),),
-        backgroundColor: Colors.deepOrange,
-        centerTitle: false,
-      ),
+      appBar: MyAppBar(title: 'QuickRecipes'),
       body: content,
       bottomNavigationBar: NavBar(),
     );
