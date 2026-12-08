@@ -1,7 +1,7 @@
 
-import 'package:adt_recipe_project/providers/favorites_provider.dart';
-import 'package:adt_recipe_project/widgets/my_app_bar.dart';
-import 'package:adt_recipe_project/widgets/nav_bar.dart';
+import 'package:quick_recipes/providers/favorites_provider.dart';
+import 'package:quick_recipes/widgets/my_app_bar.dart';
+import 'package:quick_recipes/widgets/nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';

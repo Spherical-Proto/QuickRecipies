@@ -1,11 +1,11 @@
-import 'package:adt_recipe_project/widgets/screens/favorites_page.dart';
+import 'package:quick_recipes/widgets/screens/favorites_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'package:adt_recipe_project/widgets/screens/home_page/home_page.dart';
-import 'package:adt_recipe_project/widgets/screens/recipe_details_page/recipe_details_page.dart';
+import 'package:quick_recipes/widgets/screens/home_page/home_page.dart';
+import 'package:quick_recipes/widgets/screens/recipe_details_page/recipe_details_page.dart';
 
 final router = GoRouter(
   initialLocation: '/',
@@ -49,7 +49,7 @@ class QuickRecipeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'QuickRecipe',
+      title: 'QuickRecipes',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.white,
@@ -60,4 +60,3 @@ class QuickRecipeApp extends StatelessWidget {
     );
   }
 }
-

@@ -1,8 +1,8 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:adt_recipe_project/models/recipes.dart';
-import 'package:adt_recipe_project/services/remote_service.dart';
-import 'package:adt_recipe_project/services/recipe_cache_service.dart';
+import 'package:quick_recipes/models/recipes.dart';
+import 'package:quick_recipes/services/remote_service.dart';
+import 'package:quick_recipes/services/recipe_cache_service.dart';
 
 class RecipesState {
   RecipesState({

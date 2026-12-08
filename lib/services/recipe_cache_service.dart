@@ -1,7 +1,7 @@
 
 import 'dart:convert';
 
-import 'package:adt_recipe_project/models/recipes.dart';
+import 'package:quick_recipes/models/recipes.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 class RecipeCacheService {

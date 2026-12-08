@@ -1,4 +1,4 @@
-# adt_recipe_project
+# QuickRecipes
 
 A new Flutter project.
 

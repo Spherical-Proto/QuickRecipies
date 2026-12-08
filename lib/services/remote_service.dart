@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:adt_recipe_project/models/recipes.dart';
+import 'package:quick_recipes/models/recipes.dart';
 import 'package:http/http.dart' as http;
 
 class ApiException implements Exception {

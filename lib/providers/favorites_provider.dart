@@ -2,7 +2,7 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:adt_recipe_project/models/recipes.dart';
+import 'package:quick_recipes/models/recipes.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final favoritesProvider =

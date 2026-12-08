@@ -1,11 +1,11 @@
 
-import 'package:adt_recipe_project/models/recipes.dart';
-import 'package:adt_recipe_project/providers/recipes_provider.dart';
-import 'package:adt_recipe_project/providers/favorites_provider.dart';
-import 'package:adt_recipe_project/widgets/my_app_bar.dart';
-import 'package:adt_recipe_project/widgets/nav_bar.dart';
-import 'package:adt_recipe_project/widgets/screens/recipe_details_page/recipe_ingredients.dart';
-import 'package:adt_recipe_project/widgets/screens/recipe_details_page/recipe_instructions.dart';
+import 'package:quick_recipes/models/recipes.dart';
+import 'package:quick_recipes/providers/recipes_provider.dart';
+import 'package:quick_recipes/providers/favorites_provider.dart';
+import 'package:quick_recipes/widgets/my_app_bar.dart';
+import 'package:quick_recipes/widgets/nav_bar.dart';
+import 'package:quick_recipes/widgets/screens/recipe_details_page/recipe_ingredients.dart';
+import 'package:quick_recipes/widgets/screens/recipe_details_page/recipe_instructions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
