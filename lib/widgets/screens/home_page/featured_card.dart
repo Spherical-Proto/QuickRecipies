@@ -33,7 +33,7 @@ class FeaturedCard extends ConsumerWidget{
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: () {
-              context.push('/recipe/${featuredRecipe.id}?from=home');
+              context.push('/recipe/${featuredRecipe.id}');
             },
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

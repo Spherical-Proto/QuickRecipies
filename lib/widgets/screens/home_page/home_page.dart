@@ -1,7 +1,5 @@
 import 'package:quick_recipes/providers/recipes_provider.dart';
 import 'package:quick_recipes/widgets/loading_screen.dart';
-import 'package:quick_recipes/widgets/my_app_bar.dart';
-import 'package:quick_recipes/widgets/nav_bar.dart';
 import 'package:quick_recipes/widgets/offine_banner.dart';
 import 'package:quick_recipes/widgets/screens/home_page/featured_card.dart';
 import 'package:quick_recipes/widgets/screens/home_page/popular_recipes.dart';
@@ -98,10 +96,6 @@ class HomePage extends ConsumerWidget {
     }
       
 
-    return Scaffold(
-      appBar: MyAppBar(),
-      body:  content,
-      bottomNavigationBar: const NavBar(selectedIndex: 0),
-    );
+    return content;
   }
 }

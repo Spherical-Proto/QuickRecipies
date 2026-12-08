@@ -53,7 +53,7 @@ class PopularRecipes extends ConsumerWidget {
                   title: Text(recipe.name, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),),
                   subtitle: Text('${recipe.cuisine} cuisine', style: TextStyle(fontSize: 12),),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/recipe/${recipe.id}?from=home'),
+                  onTap: () => context.push('/recipe/${recipe.id}'),
                 )
               ),
             );

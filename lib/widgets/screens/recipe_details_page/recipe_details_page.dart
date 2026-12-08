@@ -3,7 +3,6 @@ import 'package:quick_recipes/models/recipes.dart';
 import 'package:quick_recipes/providers/recipes_provider.dart';
 import 'package:quick_recipes/providers/favorites_provider.dart';
 import 'package:quick_recipes/widgets/my_app_bar.dart';
-import 'package:quick_recipes/widgets/nav_bar.dart';
 import 'package:quick_recipes/widgets/screens/recipe_details_page/recipe_ingredients.dart';
 import 'package:quick_recipes/widgets/screens/recipe_details_page/recipe_instructions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,12 +11,10 @@ import 'package:material_ui/material_ui.dart';
 class RecipeDetailsPage extends ConsumerStatefulWidget {
   const RecipeDetailsPage({
     required this.recipeId,
-    required this.selectedIndex,
     super.key,
   });
 
   final int recipeId;
-  final int selectedIndex;
 
   @override
   ConsumerState<RecipeDetailsPage> createState() =>
@@ -86,9 +83,6 @@ class _RecipeDetailsPageState
       appBar: MyAppBar(
         title: 'Recipe Details',
         showBackButton: true,
-      ),
-      bottomNavigationBar: NavBar(
-        selectedIndex: widget.selectedIndex,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
