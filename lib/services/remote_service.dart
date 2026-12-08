@@ -14,7 +14,6 @@ class RemoteService {
     final uri = Uri.https(
       'dummyjson.com',
       '/recipes',
-      {'limit': '10'},
     );
     try {
       final response = await http
