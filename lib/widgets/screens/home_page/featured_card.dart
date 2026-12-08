@@ -44,17 +44,24 @@ class FeaturedCard extends ConsumerWidget{
                   height: 173,
                   fit: BoxFit.cover
                 ),
-                Text(
-                  featuredRecipe.name,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
+                Padding(padding: EdgeInsets.all(10), child: 
+                  Column( 
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        featuredRecipe.name,
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Row(children: [
+                        Icon(Icons.timer),
+                        Text('${totalMinutes.toString()} min - ${featuredRecipe.cuisine}'),
+                      ],)
+                    ],
                   ),
                 ),
-                Row(children: [
-                  Icon(Icons.timer),
-                  Text('${totalMinutes.toString()} min - ${featuredRecipe.cuisine}'),
-                ],)
               ],
             ),
           ),

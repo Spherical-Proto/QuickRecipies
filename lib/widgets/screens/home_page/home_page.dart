@@ -2,6 +2,7 @@ import 'package:adt_recipe_project/providers/recipes_provider.dart';
 import 'package:adt_recipe_project/widgets/loading_screen.dart';
 import 'package:adt_recipe_project/widgets/my_app_bar.dart';
 import 'package:adt_recipe_project/widgets/screens/home_page/featured_card.dart';
+import 'package:adt_recipe_project/widgets/screens/home_page/popular_recipes.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,36 +41,13 @@ class HomePage extends ConsumerWidget {
       content = Column(
         children: [
           // Featured Card
-          Padding(padding: EdgeInsets.all(10) ,
+          Padding(padding: EdgeInsets.all(10),
             child: FeaturedCard(recipeId: 6)
           ),
           // Popular Recipies Here.
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: popularRecipes.length,
-              itemBuilder: (context, index) {
-                final recipe = popularRecipes[index]; // Recipe Data. check models/recipies.dart for other recipe attributes.
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Card(
-                    child: ListTile(
-                      leading: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.network(recipe.image),
-                      ),
-                      title: Text(recipe.name, style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
-                      subtitle: Text('${recipe.cuisine} cuisine', style: TextStyle(fontSize: 12)),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () {
-                        context.go('/recipe/${recipe.id}?from=home');
-                      },
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
+          Expanded (child: Padding(padding: EdgeInsets.all(16),
+            child: PopularRecipes(),
+          ),),
         ],
       );
     }
