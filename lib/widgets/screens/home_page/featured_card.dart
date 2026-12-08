@@ -33,7 +33,7 @@ class FeaturedCard extends ConsumerWidget{
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: () {
-              context.go('/recipe/${featuredRecipe.id}?from=home');
+              context.push('/recipe/${featuredRecipe.id}?from=home');
             },
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,7 +42,13 @@ class FeaturedCard extends ConsumerWidget{
                   featuredRecipe.image,
                   width: double.infinity,
                   height: 173,
-                  fit: BoxFit.cover
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const SizedBox(
+                      height: 173,
+                      child: Center(child: Icon(Icons.image_not_supported)),
+                    );
+                  },
                 ),
                 Padding(padding: EdgeInsets.all(10), child: 
                   Column( 

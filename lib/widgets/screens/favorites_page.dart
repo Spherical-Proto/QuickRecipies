@@ -112,7 +112,7 @@ class FavoritesPage extends ConsumerWidget {
                               },
                             ),
                             onTap: () {
-                              context.go(
+                              context.push(
                                 '/recipe/${recipe.id}?from=favorites',
                               );
                             },
