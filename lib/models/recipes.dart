@@ -117,12 +117,14 @@ class Recipe {
 
 enum Difficulty {
     EASY,
-    MEDIUM
+    MEDIUM,
+    HARD
 }
 
 final difficultyValues = EnumValues({
     "Easy": Difficulty.EASY,
-    "Medium": Difficulty.MEDIUM
+    "Medium": Difficulty.MEDIUM,
+    "Hard": Difficulty.HARD
 });
 
 class EnumValues<T> {
