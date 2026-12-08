@@ -41,11 +41,11 @@ class FeaturedCard extends ConsumerWidget{
                 Image.network(
                   featuredRecipe.image,
                   width: double.infinity,
-                  height: 173,
+                  height: 180,
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
                     return const SizedBox(
-                      height: 173,
+                      height: 180,
                       child: Center(child: Icon(Icons.image_not_supported)),
                     );
                   },
@@ -61,10 +61,28 @@ class FeaturedCard extends ConsumerWidget{
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Row(children: [
-                        Icon(Icons.timer),
-                        Text('${totalMinutes.toString()} min - ${featuredRecipe.cuisine}'),
-                      ],)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(child:
+                            Row(children: [
+                              const Icon(Icons.access_time, size: 18, weight: 700,),
+                              const SizedBox(width: 4,),
+                              Text('$totalMinutes min', style: TextStyle(fontWeight: FontWeight.bold),),
+                              Flexible(child: 
+                                Text(' • ${featuredRecipe.cuisine}', overflow: TextOverflow.ellipsis,),
+                              ),
+                            ],),
+                          ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.star, size: 18, color: Colors.amber,),
+                              Text(featuredRecipe.rating?.toStringAsFixed(1) ?? 'N/A', style: TextStyle(fontWeight: FontWeight.bold),),
+                            ],
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
