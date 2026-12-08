@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:adt_recipe_project/widgets/screens/home_page.dart';
+import 'package:adt_recipe_project/widgets/screens/home_page/home_page.dart';
 import 'package:adt_recipe_project/widgets/screens/recipe_details_page/recipe_details_page.dart';
 
 final router = GoRouter(
