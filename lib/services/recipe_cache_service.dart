@@ -2,22 +2,23 @@
 import 'dart:convert';
 
 import 'package:adt_recipe_project/models/recipes.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class RecipeCacheService {
+  static const String _boxName = 'recipe_cache';
   static const String _recipesKey = 'cached_recipes';
   static const String _lastUpdatedKey = 'recipes_last_updated';
 
+  Box<String> get _box => Hive.box<String>(_boxName);
+
   /// Saves recipes and the time they were last successfully updated.
   Future<void> saveRecipes(List<Recipe> recipes) async {
-    final preferences = await SharedPreferences.getInstance();
-
     final recipesJson = jsonEncode(
       recipes.map((recipe) => recipe.toJson()).toList(),
     );
 
-    await preferences.setString(_recipesKey, recipesJson);
-    await preferences.setString(
+    await _box.put(_recipesKey, recipesJson);
+    await _box.put(
       _lastUpdatedKey,
       DateTime.now().toIso8601String(),
     );
@@ -25,9 +26,7 @@ class RecipeCacheService {
 
   /// Reads previously saved recipes.
   Future<List<Recipe>> getCachedRecipes() async {
-    final preferences = await SharedPreferences.getInstance();
-
-    final recipesJson = preferences.getString(_recipesKey);
+    final recipesJson = _box.get(_recipesKey);
 
     if (recipesJson == null || recipesJson.isEmpty) {
       return [];
@@ -48,9 +47,7 @@ class RecipeCacheService {
 
   /// Gets the date and time of the last successful update.
   Future<DateTime?> getLastUpdated() async {
-    final preferences = await SharedPreferences.getInstance();
-
-    final timestamp = preferences.getString(_lastUpdatedKey);
+    final timestamp = _box.get(_lastUpdatedKey);
 
     if (timestamp == null) {
       return null;
@@ -61,9 +58,7 @@ class RecipeCacheService {
 
   /// Removes the cached recipes and timestamp.
   Future<void> clearCache() async {
-    final preferences = await SharedPreferences.getInstance();
-
-    await preferences.remove(_recipesKey);
-    await preferences.remove(_lastUpdatedKey);
+    await _box.delete(_recipesKey);
+    await _box.delete(_lastUpdatedKey);
   }
 }
