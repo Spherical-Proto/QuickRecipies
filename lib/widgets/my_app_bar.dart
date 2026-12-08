@@ -15,7 +15,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget{
   @override 
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(title, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 24,),),
+      title: Text(title, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 28,),),
       backgroundColor: Color(0xFFFF6F3C), 
       foregroundColor: Colors.white,
       centerTitle: false,

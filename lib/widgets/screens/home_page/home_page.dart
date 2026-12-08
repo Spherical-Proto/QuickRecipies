@@ -2,6 +2,7 @@ import 'package:quick_recipes/providers/recipes_provider.dart';
 import 'package:quick_recipes/widgets/loading_screen.dart';
 import 'package:quick_recipes/widgets/my_app_bar.dart';
 import 'package:quick_recipes/widgets/nav_bar.dart';
+import 'package:quick_recipes/widgets/offine_banner.dart';
 import 'package:quick_recipes/widgets/screens/home_page/featured_card.dart';
 import 'package:quick_recipes/widgets/screens/home_page/popular_recipes.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,24 +10,6 @@ import 'package:material_ui/material_ui.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
-
-  String _formatLastUpdated(DateTime? lastUpdated) {
-    if (lastUpdated == null) {
-      return 'Last updated time unavailable';
-    }
-
-    final difference = DateTime.now().difference(lastUpdated);
-
-    if (difference.inMinutes < 1) {
-      return 'Updated just now';
-    } else if (difference.inMinutes < 60) {
-      return 'Updated ${difference.inMinutes} minutes ago';
-    } else if (difference.inHours < 24) {
-      return 'Updated ${difference.inHours} hours ago';
-    } else {
-      return 'Updated ${difference.inDays} days ago';
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -87,66 +70,37 @@ class HomePage extends ConsumerWidget {
         child: Text('No Recipes Found'),
       );
     } else {
-
-      content = Column(
-        children: [
-          Padding(padding: EdgeInsets.all(10),
-            child: FeaturedCard(recipeId: 6)
-          ),
-          Expanded( child: Padding(padding: EdgeInsets.all(16),
-            child: PopularRecipes(),
-          )),
-        ],
+      content = RefreshIndicator(
+        onRefresh: () => ref.read(recipesProvider.notifier).loadRecipes(),
+        child: CustomScrollView(
+          slivers: [
+            if (recipeState.isOffline)
+              SliverToBoxAdapter(
+                child: OfflineBanner(lastUpdated: recipeState.lastUpdated),
+              ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.all(10),
+                child: FeaturedCard(recipeId: 6)
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.only(
+                top: 10,
+                left: 16,
+                right: 16
+              ),
+              sliver: const PopularRecipes()
+            ),
+          ],
+        ),
       );
     }
+      
 
     return Scaffold(
       appBar: MyAppBar(),
-      body: Column(
-        children: [
-          if (recipeState.isOffline && recipes.isNotEmpty)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 12,
-              ),
-              color: Colors.orange.shade100,
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.wifi_off,
-                    color: Colors.deepOrange,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'You are Offline',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.deepOrange,
-                          ),
-                        ),
-                        const Text(
-                          'Showing cached recipes',
-                          style: TextStyle(fontSize: 12),
-                        ),
-                        Text(
-                          _formatLastUpdated(recipeState.lastUpdated),
-                          style: const TextStyle(fontSize: 11),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          Expanded(child: content),
-        ],
-      ),
+      body:  content,
       bottomNavigationBar: const NavBar(selectedIndex: 0),
     );
   }

@@ -39,6 +39,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await Hive.openBox<String>('recipe_cache');
+  await Hive.openBox<String>('favorites');
 
   runApp(const ProviderScope(child: QuickRecipeApp()));
 }

@@ -26,7 +26,7 @@ class FeaturedCard extends ConsumerWidget{
           'Featured Today',
           style: TextStyle(
             fontWeight: FontWeight.w700,
-            fontSize: 20,
+            fontSize: 24,
           ),
         ),
         Card(

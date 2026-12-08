@@ -3,7 +3,8 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quick_recipes/models/recipes.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:flutter/foundation.dart';
 
 final favoritesProvider =
     NotifierProvider<FavoritesNotifier, List<Recipe>>(
@@ -11,20 +12,22 @@ final favoritesProvider =
 );
 
 class FavoritesNotifier extends Notifier<List<Recipe>> {
+  static const String _boxName = 'favorites';
   static const String _favoritesKey = 'saved_favorites';
 
   late Future<void> _initialLoad;
 
+  Box<String> get _box => Hive.box<String>(_boxName);
+
   @override
   List<Recipe> build() {
-    _initialLoad = _loadFavorites();
+    _initialLoad = Future.microtask(_loadFavorites);
     return [];
   }
 
   Future<void> _loadFavorites() async {
     try {
-      final preferences = await SharedPreferences.getInstance();
-      final savedData = preferences.getString(_favoritesKey);
+      final savedData = _box.get(_favoritesKey);
 
       if (savedData == null || savedData.isEmpty) return;
 
@@ -35,19 +38,17 @@ class FavoritesNotifier extends Notifier<List<Recipe>> {
                 Map<String, dynamic>.from(item),
               ))
           .toList();
-    } catch (_) {
-      state = [];
+    } catch (error, stackTrace) {
+      debugPrint('Failed to load saved favorites: $error\n$stackTrace');
     }
   }
 
-  Future<void> _saveFavorites() async {
-    final preferences = await SharedPreferences.getInstance();
-
+  Future<void> _saveFavorites(List<Recipe> favorites) async {
     final encoded = jsonEncode(
-      state.map((recipe) => recipe.toJson()).toList(),
+      favorites.map((recipe) => recipe.toJson()).toList(),
     );
 
-    await preferences.setString(_favoritesKey, encoded);
+    await _box.put(_favoritesKey, encoded);
   }
 
   bool isFavorite(int recipeId) {
@@ -66,6 +67,6 @@ class FavoritesNotifier extends Notifier<List<Recipe>> {
       state = [...state, recipe];
     }
 
-    await _saveFavorites();
+    await _saveFavorites(state);
   }
 }
