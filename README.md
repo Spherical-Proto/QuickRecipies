@@ -34,21 +34,21 @@ flutter run
 
 ### Home screen
 
-![QuickRecipes Home screen](screenshots/home.png)
+![QuickRecipes Home screen](screenshots/homepage.jpg)
 
 ### Recipe Details screen
 
-![Recipe Details screen](screenshots/recipe-details.png)
+![Recipe Details screen](screenshots/recipe-details.jpg)
 
 ### Favorites screen
 
-![Favorites screen](screenshots/favorites.png)
+![Favorites screen](screenshots/favorites.jpg)
 
 ### Offline mode
 
 Offline mode is shown on the Home screen when cached recipes are available.
 
-![Home screen showing cached recipes offline](screenshots/offline-mode.png)
+![Home screen showing cached recipes offline](screenshots/offline-mode.jpg)
 
 ### Loading Screen
 ![Loading Screen](screenshots/loading-screen.jpg)
