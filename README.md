@@ -34,6 +34,11 @@ flutter run
 
 <table>
   <tr>
+    <th scope="col" align="center">Home</th>
+    <th scope="col" align="center">Recipe Details</th>
+    <th scope="col" align="center">Favorites</th>
+  </tr>
+  <tr>
     <td align="center">
       <img src="screenshots/homepage.jpg" width="200" alt="Home screen"><br>
     </td>
@@ -45,9 +50,9 @@ flutter run
     </td>
   </tr>
   <tr>
-    <th scope="col" align="center">Home</th>
-    <th scope="col" align="center">Recipe Details</th>
-    <th scope="col" align="center">Favorites</th>
+    <th scope="col" align="center">Offline Mode</th>
+    <th scope="col" align="center">Loading Screen</th>
+    <th scope="col" align="center">Error State</th>
   </tr>
   <tr>
     <td align="center">
@@ -59,10 +64,5 @@ flutter run
     <td align="center">
       <img src="screenshots/error-state.jpg" width="200" alt="Error state"><br>
     </td>
-  </tr>
-  <tr>
-    <th scope="col" align="center">Offline Mode</th>
-    <th scope="col" align="center">Loading Screen</th>
-    <th scope="col" align="center">Error State</th>
   </tr>
 </table>
