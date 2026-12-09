@@ -19,7 +19,7 @@ QuickRecipes helps students, home cooks, and food enthusiasts discover recipes a
 |--------------------------|-------------------------------------------------------------------------------|
 | Ron Miguel R. Garcia        | Recipe Detail screen, Hive caching, offline banner                         |
 | Eureka Yoj Bernabe       | Favorites and Loading Screen                                                  |
-| Tristan Paolo C. De Castro  | Homepage Screen, Navigation, Recipe Provider setup, API service, APK build |
+| Tristan Paolo C. De Castro  | Homepage Screen, Navigation, Riverpod setup, API service, APK build |
 
 ## How to run
 
