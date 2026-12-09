@@ -1,13 +1,13 @@
 import 'package:quick_recipes/widgets/my_app_bar.dart';
-import 'package:quick_recipes/widgets/screens/favorites_page.dart';
+import 'package:quick_recipes/screens/favorites_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'package:quick_recipes/widgets/screens/home_page/home_page.dart';
+import 'package:quick_recipes/screens/home_page/home_page.dart';
 import 'package:quick_recipes/widgets/nav_bar.dart';
-import 'package:quick_recipes/widgets/screens/recipe_details_page/recipe_details_page.dart';
+import 'package:quick_recipes/screens/recipe_details_page/recipe_details_page.dart';
 
 final router = GoRouter(
   initialLocation: '/',
